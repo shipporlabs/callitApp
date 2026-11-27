@@ -265,7 +265,7 @@ class CallitApi {
   /// Polls a funding checkout's status by its [reference]. Expected
   /// response field: `status` (`'pending'` | `'completed'` | `'failed'`).
   Future<Map<String, dynamic>> getFundingStatus(String reference) async {
-    final data = await _c.get('/funding/status', query: {'reference': reference});
+    final data = await _c.get('/funding/checkout/$reference');
     return (data as Map?)?.cast<String, dynamic>() ?? {};
   }
 
