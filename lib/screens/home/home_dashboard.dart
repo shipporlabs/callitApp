@@ -114,7 +114,7 @@ class _HomeDashboardState extends State<HomeDashboard> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('WELCOME BACK', style: AppTextStyles.label(11, color: AppColors.slate)),
+                        Text('Welcome back', style: AppTextStyles.label(11, color: AppColors.slate)),
                         const SizedBox(height: 2),
                         Text(firstName, style: AppTextStyles.h3),
                       ],
@@ -133,7 +133,7 @@ class _HomeDashboardState extends State<HomeDashboard> {
                 onDeposit: _openDepositSheet,
               ),
               const SizedBox(height: 24),
-              Text('QUICK ACTIONS', style: AppTextStyles.label(12, color: AppColors.slate)),
+              Text('Quick actions', style: AppTextStyles.label(12, color: AppColors.slate)),
               const SizedBox(height: 14),
               Row(
                 children: [
@@ -253,7 +253,7 @@ class _BalanceCard extends StatelessWidget {
                     ),
                     const SizedBox(width: 8),
                     Flexible(
-                      child: Text('AVAILABLE BALANCE', style: AppTextStyles.label(11, color: AppColors.slate), overflow: TextOverflow.ellipsis),
+                      child: Text('Available balance', style: AppTextStyles.label(11, color: AppColors.slate), overflow: TextOverflow.ellipsis),
                     ),
                   ],
                 ),
@@ -277,7 +277,7 @@ class _BalanceCard extends StatelessWidget {
                           children: [
                             const AppIcon(Ic.add, size: 14, color: AppColors.ink),
                             const SizedBox(width: 4),
-                            Text('DEPOSIT', style: AppTextStyles.label(10, color: AppColors.ink, weight: FontWeight.w800)),
+                            Text('Deposit', style: AppTextStyles.label(10, color: AppColors.ink, weight: FontWeight.w800)),
                           ],
                         ),
                       ),

@@ -281,7 +281,7 @@ class _FundWalletScreenState extends State<FundWalletScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('TRANSFER EXACTLY', style: AppTextStyles.body(12, color: AppColors.inkMuted, weight: FontWeight.w700)),
+              Text('Transfer exactly', style: AppTextStyles.body(12, color: AppColors.inkMuted, weight: FontWeight.w700)),
               const SizedBox(height: 4),
               Text(
                 '₦${amountPayable.toString()}',

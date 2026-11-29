@@ -88,7 +88,7 @@ class _ShareCardSheetState extends State<_ShareCardSheet> {
             margin: const EdgeInsets.only(bottom: 20),
             decoration: BoxDecoration(color: AppColors.mist, borderRadius: BorderRadius.circular(999)),
           ),
-          Text('SHARE THIS CALL', style: AppTextStyles.label(12, color: AppColors.slate)),
+          Text('Share this call', style: AppTextStyles.label(12, color: AppColors.slate)),
           const SizedBox(height: 16),
           RepaintBoundary(
             key: _boundaryKey,
@@ -164,7 +164,7 @@ class _MarketShareCard extends StatelessWidget {
                 children: [
                   const AppLogo(size: 20, color: AppColors.paper),
                   const SizedBox(width: 6),
-                  Text('CALLIT', style: AppTextStyles.label(12, color: AppColors.paper, weight: FontWeight.w700)),
+                  Text('Callit', style: AppTextStyles.label(12, color: AppColors.paper, weight: FontWeight.w700)),
                 ],
               ),
               PillChip(label: market.category, background: AppColors.inkSurface, foreground: AppColors.paper),

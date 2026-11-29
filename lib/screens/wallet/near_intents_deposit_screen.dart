@@ -390,7 +390,7 @@ class _NearIntentsDepositScreenState extends State<NearIntentsDepositScreen> {
                           const SizedBox(width: 8),
                           Text(
                             _depositStatus ?? 'AWAITING DEPOSIT',
-                            style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13, letterSpacing: 0.5),
+                            style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13, letterSpacing: 0),
                           ),
                         ],
                       ),

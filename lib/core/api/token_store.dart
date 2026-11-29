@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// Everything the app persists about the signed-in session: the bearer
@@ -31,7 +33,26 @@ class TokenStore {
 
   bool _loaded = false;
 
-  bool get isAuthenticated => token != null && token!.isNotEmpty;
+  /// Signed in = a token that has not expired. A stale token used to keep
+  /// the app on "Welcome back" while every account call failed with 401.
+  bool get isAuthenticated => token != null && token!.isNotEmpty && !isTokenExpired;
+
+  /// Reads the JWT `exp` claim. Unreadable tokens count as not expired so a
+  /// non-JWT token still works; the server's 401 is the final word.
+  bool get isTokenExpired {
+    final t = token;
+    if (t == null || t.isEmpty) return true;
+    final parts = t.split('.');
+    if (parts.length != 3) return false;
+    try {
+      final payload = jsonDecode(utf8.decode(base64Url.decode(base64Url.normalize(parts[1])))) as Map<String, dynamic>;
+      final exp = payload['exp'];
+      if (exp is num) {
+        return DateTime.now().millisecondsSinceEpoch >= (exp * 1000).toInt() - 30 * 1000;
+      }
+    } catch (_) {}
+    return false;
+  }
   bool get hasWallet => walletAddress != null && walletAddress!.isNotEmpty;
 
   /// Call once at startup (see `main.dart`) so [isAuthenticated] is

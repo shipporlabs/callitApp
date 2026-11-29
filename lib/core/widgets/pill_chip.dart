@@ -22,7 +22,7 @@ class PillChip extends StatelessWidget {
       padding: EdgeInsets.symmetric(horizontal: dense ? 11 : 14, vertical: dense ? 5 : 8),
       decoration: BoxDecoration(color: background, borderRadius: BorderRadius.circular(999)),
       child: Text(
-        label.toUpperCase(),
+        label,
         style: AppTextStyles.label(dense ? 10.5 : 12, color: foreground),
       ),
     );

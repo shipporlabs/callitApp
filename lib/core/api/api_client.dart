@@ -19,6 +19,11 @@ class ApiClient {
   ApiClient._();
   static final ApiClient instance = ApiClient._();
 
+  /// Called once when the server rejects our token, after the session is
+  /// cleared. The app routes back to the welcome screen (see app.dart).
+  static void Function()? onSessionExpired;
+  bool _expiring = false;
+
   Uri _uri(String path, [Map<String, dynamic>? query]) {
     final base = Uri.parse(ApiConfig.baseUrl);
     final cleanPath = path.startsWith('/') ? path.substring(1) : path;
@@ -41,14 +46,24 @@ class ApiClient {
   }
 
   Future<dynamic> get(String path, {Map<String, dynamic>? query, bool auth = true}) {
-    return _send(() => http.get(_uri(path, query), headers: _headers(auth: auth)));
+    final sentToken = auth && TokenStore.instance.token != null;
+    return _send(() => http.get(_uri(path, query), headers: _headers(auth: auth)), sentToken: sentToken);
   }
 
   Future<dynamic> post(String path, {Map<String, dynamic>? body, bool auth = true}) {
-    return _send(() => http.post(_uri(path), headers: _headers(auth: auth), body: jsonEncode(body ?? {})));
+    final sentToken = auth && TokenStore.instance.token != null;
+    return _send(() => http.post(_uri(path), headers: _headers(auth: auth), body: jsonEncode(body ?? {})), sentToken: sentToken);
   }
 
-  Future<dynamic> _send(Future<http.Response> Function() call) async {
+  Future<void> _sessionExpired() async {
+    if (_expiring) return;
+    _expiring = true;
+    await TokenStore.instance.clear();
+    onSessionExpired?.call();
+    _expiring = false;
+  }
+
+  Future<dynamic> _send(Future<http.Response> Function() call, {bool sentToken = false}) async {
     http.Response res;
     try {
       res = await call().timeout(ApiConfig.timeout);
@@ -73,6 +88,10 @@ class ApiClient {
 
     if (res.statusCode >= 200 && res.statusCode < 300) {
       return decoded?['data'];
+    }
+
+    if (res.statusCode == 401 && sentToken) {
+      await _sessionExpired();
     }
 
     final error = decoded?['error'] as Map<String, dynamic>?;

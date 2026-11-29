@@ -74,7 +74,7 @@ class _PeekCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('CRYPTO', style: AppTextStyles.label(11)),
+            Text('Crypto', style: AppTextStyles.label(11)),
             const SizedBox(height: 8),
             Text('Will SOL flip ETH by Dec 31?', style: AppTextStyles.body(18, weight: FontWeight.w500, height: 1.25)),
             const SizedBox(height: 14),

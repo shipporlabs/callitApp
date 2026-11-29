@@ -1,7 +1,9 @@
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
+import 'core/api/api_client.dart';
 import 'core/api/callit_api.dart';
 import 'models/market.dart';
+import 'screens/auth/welcome_screen.dart';
 import 'screens/home/market_detail_screen.dart';
 import 'screens/splash/splash_screen.dart';
 import 'theme/app_theme.dart';
@@ -29,6 +31,14 @@ class _CallitAppState extends State<CallitApp> {
   @override
   void initState() {
     super.initState();
+    ApiClient.onSessionExpired = () {
+      final nav = _navKey.currentState;
+      if (nav == null) return;
+      nav.pushAndRemoveUntil(MaterialPageRoute(builder: (_) => const WelcomeScreen()), (_) => false);
+      ScaffoldMessenger.maybeOf(nav.context)?.showSnackBar(
+        const SnackBar(content: Text('Your session ended. Log in again to continue.')),
+      );
+    };
     final id = _sharedMarketId();
     if (id != null) _openShared(id);
   }

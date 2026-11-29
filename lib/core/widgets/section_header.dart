@@ -32,7 +32,7 @@ class SectionHeader extends StatelessWidget {
         if (action != null)
           GestureDetector(
             onTap: onActionTap,
-            child: Text(action!.toUpperCase(), style: AppTextStyles.label(13, weight: FontWeight.w700, color: AppColors.ink)),
+            child: Text(action!, style: AppTextStyles.label(13, weight: FontWeight.w700, color: AppColors.ink)),
           ),
       ],
     );

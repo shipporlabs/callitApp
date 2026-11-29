@@ -99,7 +99,7 @@ class _MarketDetailScreenState extends State<MarketDetailScreen> {
                 SizedBox(width: 8),
                 Text(
                   'AI TRUTH ENCYCLOPEDIA (NEAR THESIS)',
-                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 12, letterSpacing: 0.5),
+                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 12, letterSpacing: 0),
                 ),
               ],
             ),
@@ -270,7 +270,7 @@ class _MarketDetailScreenState extends State<MarketDetailScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('CURRENT ODDS', style: AppTextStyles.label(12, weight: FontWeight.w700, color: AppColors.slate)),
+                  Text('Current odds', style: AppTextStyles.label(12, weight: FontWeight.w700, color: AppColors.slate)),
                   const SizedBox(height: 12),
                   YesNoBar(yesPct: market.yesPricePct, height: 14),
                   const SizedBox(height: 20),
@@ -316,7 +316,7 @@ class _MarketDetailScreenState extends State<MarketDetailScreen> {
                         children: const [
                           AppIcon(Ic.sparkles, color: Colors.amber, size: 16),
                           SizedBox(width: 6),
-                          Text('AI TRUTH CONSENSUS', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 11, letterSpacing: 0.5)),
+                          Text('AI truth consensus', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 11, letterSpacing: 0)),
                         ],
                       ),
                       Container(
@@ -473,7 +473,7 @@ class _SideButton extends StatelessWidget {
           ),
           padding: const EdgeInsets.symmetric(vertical: 16),
           child: Center(
-            child: Text(label.toUpperCase(), style: AppTextStyles.button.copyWith(color: AppColors.white)),
+            child: Text(label, style: AppTextStyles.button.copyWith(color: AppColors.white)),
           ),
         ),
       ),

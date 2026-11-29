@@ -55,13 +55,13 @@ class AppTextStyles {
     );
   }
 
-  /// A small, letter-spaced eyebrow label: "TRENDING", "TRANSFER EXACTLY".
+  /// A small secondary label in sentence case: "Trending", "Transfer exactly".
   static TextStyle label(double size, {FontWeight weight = FontWeight.w500, Color? color}) {
     return _sans.copyWith(
       fontSize: size,
       fontWeight: cap(weight),
       color: color ?? AppColors.slate,
-      letterSpacing: 0.9,
+      letterSpacing: 0,
     );
   }
 

@@ -122,7 +122,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         Container(
                           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                           decoration: BoxDecoration(color: AppColors.yes.withOpacity(0.18), borderRadius: BorderRadius.circular(999)),
-                          child: Text('LIVE', style: AppTextStyles.body(11, weight: FontWeight.w700, color: AppColors.yes)),
+                          child: Text('Live', style: AppTextStyles.body(11, weight: FontWeight.w700, color: AppColors.yes)),
                         ),
                       ],
                     ),

@@ -170,7 +170,7 @@ class _ConnectedWalletState extends State<_ConnectedWallet> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text(provider.toUpperCase(), style: AppTextStyles.label(12, color: AppColors.inkMuted, weight: FontWeight.w600)),
+                  Text(provider, style: AppTextStyles.label(12, color: AppColors.inkMuted, weight: FontWeight.w600)),
                   Row(
                     children: [
                       Container(width: 6, height: 6, decoration: const BoxDecoration(color: AppColors.yes, shape: BoxShape.circle)),
@@ -183,7 +183,7 @@ class _ConnectedWalletState extends State<_ConnectedWallet> {
               const SizedBox(height: 18),
               _TicketDivider(),
               const SizedBox(height: 18),
-              Text('TOTAL BALANCE', style: AppTextStyles.label(12, color: AppColors.inkMuted)),
+              Text('Total balance', style: AppTextStyles.label(12, color: AppColors.inkMuted)),
               const SizedBox(height: 6),
               Text(
                 _balances != null ? '\$${_balances!.totalUsdValue.toStringAsFixed(2)}' : '—',
@@ -419,7 +419,7 @@ class _PositionTile extends StatelessWidget {
       child: Row(
         children: [
           PillChip(
-            label: side.toUpperCase(),
+            label: side.isEmpty ? side : side[0].toUpperCase() + side.substring(1).toLowerCase(),
             background: isYes ? AppColors.yes : AppColors.no,
             foreground: AppColors.white,
             dense: true,

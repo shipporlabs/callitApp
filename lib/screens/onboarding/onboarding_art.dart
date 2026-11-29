@@ -115,7 +115,7 @@ class _CompileScene extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Row(children: [
-                Text('NEW · COMPILED', style: AppTextStyles.label(11)),
+                Text('New · compiled', style: AppTextStyles.label(11)),
                 const Spacer(),
                 const AppIcon(Ic.check, size: 20, color: AppColors.yes),
               ]),
