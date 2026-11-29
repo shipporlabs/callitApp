@@ -19,5 +19,5 @@ class ApiConfig {
   /// Default: the live public HTTPS Cloudflare tunnel pointing to the dev VPS.
   static String baseUrl = 'https://callit.my/v1';
 
-  static const Duration timeout = Duration(seconds: 20);
+  static const Duration timeout = Duration(seconds: 45); // Stellar joins and bets wait for ledger confirmation
 }

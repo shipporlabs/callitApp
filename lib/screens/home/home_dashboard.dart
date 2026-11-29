@@ -13,6 +13,7 @@ import '../community/communities_screen.dart';
 import '../wallet/convert_screen.dart';
 import '../wallet/deposit_selection_sheet.dart';
 import '../wallet/wallet_screen.dart';
+import '../stellar/stellar_arena_screen.dart';
 import 'market_detail_screen.dart';
 
 /// The actual "Home" tab: a balance card for the account's
@@ -167,6 +168,8 @@ class _HomeDashboardState extends State<HomeDashboard> {
                   ),
                 ],
               ),
+              const SizedBox(height: 20),
+              _StellarCard(onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const StellarArenaScreen()))),
               const SizedBox(height: 28),
               SectionHeader(number: 1, title: 'Markets to back', action: 'See all', onActionTap: widget.onSeeAllMarkets),
               const SizedBox(height: 14),
@@ -372,6 +375,44 @@ class _IconBadgeButton extends StatelessWidget {
           alignment: Alignment.center,
           decoration: BoxDecoration(border: Border.all(color: AppColors.mist, width: 1.2), borderRadius: BorderRadius.circular(18)),
           child: Icon(icon, size: 18, color: AppColors.ink),
+        ),
+      ),
+    );
+  }
+}
+
+
+/// Entry to the live Stellar testnet arena.
+class _StellarCard extends StatelessWidget {
+  const _StellarCard({required this.onTap});
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: AppColors.ink,
+      borderRadius: BorderRadius.circular(22),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(22),
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.all(18),
+          child: Row(children: [
+            Container(
+              width: 44,
+              height: 44,
+              decoration: const BoxDecoration(color: AppColors.highlight, shape: BoxShape.circle),
+              child: const Center(child: AppIcon(Ic.bolt, size: 22)),
+            ),
+            const SizedBox(width: 14),
+            Expanded(
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text('Live on Stellar', style: AppTextStyles.body(17, weight: FontWeight.w500, color: AppColors.paper)),
+                Text('Bet on the showcase market. Real testnet transactions, no fees.', style: AppTextStyles.body(13, color: AppColors.inkMuted)),
+              ]),
+            ),
+            const AppIcon(Ic.arrowRight, size: 20, color: AppColors.paper),
+          ]),
         ),
       ),
     );

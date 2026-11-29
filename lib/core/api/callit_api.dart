@@ -315,6 +315,20 @@ class CallitApi {
     return (data as Map?)?.cast<String, dynamic>() ?? {};
   }
 
+  // ── Stellar live arena (testnet): real wallets and sponsored bets ──
+  Future<Map<String, dynamic>> arenaState() async =>
+      ((await _c.get('/stellar/arena/state', auth: false)) as Map?)?.cast<String, dynamic>() ?? {};
+  Future<Map<String, dynamic>> arenaJoin(String nickname) async =>
+      ((await _c.post('/stellar/arena/join', body: {'nickname': nickname}, auth: false)) as Map?)?.cast<String, dynamic>() ?? {};
+  Future<Map<String, dynamic>> arenaMe(String token) async =>
+      ((await _c.get('/stellar/arena/me', query: {'token': token}, auth: false)) as Map?)?.cast<String, dynamic>() ?? {};
+  Future<Map<String, dynamic>> arenaBet(String token, bool yes, double amount) async =>
+      ((await _c.post('/stellar/arena/bet', body: {'token': token, 'side': yes ? 'yes' : 'no', 'amount': amount}, auth: false)) as Map?)?.cast<String, dynamic>() ?? {};
+  Future<Map<String, dynamic>> arenaTopUp(String token) async =>
+      ((await _c.post('/stellar/arena/topup', body: {'token': token}, auth: false)) as Map?)?.cast<String, dynamic>() ?? {};
+  Future<Map<String, dynamic>> arenaClaim(String token) async =>
+      ((await _c.post('/stellar/arena/claim', body: {'token': token}, auth: false)) as Map?)?.cast<String, dynamic>() ?? {};
+
   /// Polls status of a NEAR Intents deposit by its [depositAddress].
   Future<Map<String, dynamic>> getNearDepositStatus(String depositAddress) async {
     final data = await _c.get('/near/deposit/status', query: {'depositAddress': depositAddress}, auth: false);
