@@ -240,7 +240,7 @@ class _MarketDetailScreenState extends State<MarketDetailScreen> {
               children: [
                 PillChip(label: market.category),
                 if (market.isGraduated)
-                  const PillChip(label: 'GRADUATED', background: AppColors.highlight, foreground: AppColors.ink),
+                  const PillChip(label: 'Graduated', background: AppColors.highlight, foreground: AppColors.ink),
               ],
             ),
             const SizedBox(height: 16),
@@ -278,7 +278,7 @@ class _MarketDetailScreenState extends State<MarketDetailScreen> {
                     children: [
                       Expanded(
                         child: _SideButton(
-                          label: 'Back YES',
+                          label: 'Back Yes',
                           color: AppColors.yes,
                           onTap: () => _openTradeSheet(true),
                         ),
@@ -286,7 +286,7 @@ class _MarketDetailScreenState extends State<MarketDetailScreen> {
                       const SizedBox(width: 12),
                       Expanded(
                         child: _SideButton(
-                          label: 'Back NO',
+                          label: 'Back No',
                           color: AppColors.no,
                           onTap: () => _openTradeSheet(false),
                         ),
@@ -345,7 +345,7 @@ class _MarketDetailScreenState extends State<MarketDetailScreen> {
                     child: OutlinedButton.icon(
                       onPressed: _showTruthConsensusSheet,
                       icon: const AppIcon(Ic.book, size: 16),
-                      label: const Text('Read Full Truth Entry'),
+                      label: const Text('Read the full truth entry'),
                       style: OutlinedButton.styleFrom(
                         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
                       ),
@@ -429,7 +429,7 @@ class _MarketDetailScreenState extends State<MarketDetailScreen> {
                                   borderRadius: BorderRadius.circular(12),
                                 ),
                                 child: Text(
-                                  isYes ? 'YES' : 'NO',
+                                  isYes ? 'Yes' : 'No',
                                   style: AppTextStyles.tabularNums(12, weight: FontWeight.w700, color: isYes ? AppColors.yes : AppColors.no),
                                 ),
                               ),
@@ -563,7 +563,7 @@ class _TradeSheetState extends State<_TradeSheet> {
   @override
   Widget build(BuildContext context) {
     final color = widget.side ? AppColors.yes : AppColors.no;
-    final label = widget.side ? 'YES' : 'NO';
+    final label = widget.side ? 'Yes' : 'No';
 
     return Container(
       padding: EdgeInsets.fromLTRB(24, 20, 24, 20 + MediaQuery.of(context).viewInsets.bottom),

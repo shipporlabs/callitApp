@@ -27,6 +27,7 @@ class YesNoBar extends StatelessWidget {
               duration: const Duration(milliseconds: 700),
               curve: Curves.easeOutCubic,
               builder: (context, v, _) => Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   Expanded(flex: (v * 10).round().clamp(1, 1000), child: const ColoredBox(color: AppColors.yes)),
                   const SizedBox(width: 3),
@@ -41,8 +42,8 @@ class YesNoBar extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text('YES ${yes.toStringAsFixed(0)}%', style: AppTextStyles.tabularNums(13, color: AppColors.yes)),
-              Text('NO ${no.toStringAsFixed(0)}%', style: AppTextStyles.tabularNums(13, color: AppColors.no)),
+              Text('Yes ${yes.toStringAsFixed(0)}%', style: AppTextStyles.tabularNums(13, color: AppColors.yes)),
+              Text('No ${no.toStringAsFixed(0)}%', style: AppTextStyles.tabularNums(13, color: AppColors.no)),
             ],
           ),
         ],
