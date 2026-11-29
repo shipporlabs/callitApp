@@ -179,7 +179,7 @@ class _MarketShareCard extends StatelessWidget {
           ),
           const SizedBox(height: 22),
           Text(
-            leadingYes ? 'LEANING YES' : 'LEANING NO',
+            leadingYes ? 'Leaning yes' : 'Leaning no',
             style: AppTextStyles.label(12, color: leadingYes ? AppColors.yes : AppColors.no, weight: FontWeight.w700),
           ),
           const SizedBox(height: 4),

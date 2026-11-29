@@ -7,6 +7,7 @@ import '../../theme/app_colors.dart';
 import '../../theme/app_text_styles.dart';
 import 'log_in_screen.dart';
 import 'sign_up_screen.dart';
+import '../stellar/stellar_arena_screen.dart';
 
 /// The in-app version of the website hero: two-line headline, a short line,
 /// two buttons, and a market card peeking up from the bottom.
@@ -48,6 +49,13 @@ class WelcomeScreen extends StatelessWidget {
                   label: 'I already have an account',
                   variant: AppButtonVariant.outline,
                   onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const LogInScreen())),
+                ),
+                const SizedBox(height: 6),
+                Center(
+                  child: TextButton(
+                    onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const StellarArenaScreen())),
+                    child: Text('Try the live market on Stellar, no account needed', textAlign: TextAlign.center, style: AppTextStyles.body(14, weight: FontWeight.w500, color: AppColors.ink)),
+                  ),
                 ),
               ],
             ),

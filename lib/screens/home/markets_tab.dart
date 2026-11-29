@@ -213,7 +213,7 @@ class _MarketsTabState extends State<MarketsTab> {
                       onChanged: (_) => setState(() {}),
                       style: AppTextStyles.body(14),
                       decoration: const InputDecoration(
-                        hintText: 'SEARCH MARKETS',
+                        hintText: 'Search markets',
                         prefixIcon: AppIcon(Ic.search, color: AppColors.ink),
                       ),
                     ),

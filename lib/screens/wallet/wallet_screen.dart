@@ -288,7 +288,7 @@ class _ConnectedWalletState extends State<_ConnectedWallet> {
                       Row(
                         children: [
                           PillChip(
-                            label: isYes ? 'YES' : 'NO',
+                            label: isYes ? 'Yes' : 'No',
                             background: isYes ? AppColors.yes : AppColors.no,
                             foreground: AppColors.white,
                             dense: true,
